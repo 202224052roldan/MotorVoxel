@@ -22,6 +22,8 @@
 - **Clima y fauna (en Mundo Clásico):** frentes regionales de lluvia, nieve y tormentas con rayos, audio estéreo y manto visual de nieve; poblaciones persistentes de conejos, lobos y linces con simulación regional.
 - **Mecanismos y personajes:** taller de máquinas, núcleos, anclas, herramientas, carros y trenes rectos mediante `/maq`; avatar de huesos rígidos en primera y tercera persona, vestuario, visitantes y conversor glTF/GLB offline (`vx-import`).
 
+Hay un ejecutable para Windows listo para usar en la página de [Releases](https://github.com/202224052roldan/MotorVoxel/releases).
+
 ## Requisitos
 
 - **Rust:** la integración continua compila y prueba el workspace con **Rust 1.99.1** (ver `.github/workflows/ci.yml`).
@@ -108,6 +110,10 @@ La lista completa de controles, comandos de consola y presets está en [docs/jug
   - [Importar modelos glTF/GLB](docs/importar-modelos.md)
 - **Técnica y contribución:** [docs/arquitectura.md](docs/arquitectura.md), [docs/decisiones.md](docs/decisiones.md), [CONTRIBUTING.md](CONTRIBUTING.md) y [AGENTS.md](AGENTS.md)
 - **Recursos y licencias:** [docs/ASSETS.md](docs/ASSETS.md)
+
+## Origen
+
+Este repositorio es la edición de código abierto del **Voxelcraft** original, un repositorio privado con más de 700 commits. Parte de una copia limpia de ese código, así que el historial anterior no está incluido aquí.
 
 ## Estado y limitaciones
 

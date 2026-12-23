@@ -25,6 +25,8 @@
 - **Characters:** first and third person, outfits, and an offline glTF/GLB importer.
 - **Saved worlds:** deterministic generation from a seed, with autosave.
 
+A ready-to-run Windows executable is available on the [Releases page](https://github.com/202224052roldan/MotorVoxel/releases).
+
 ## Requirements
 
 - **Rust.** CI uses version 1.99.1.
@@ -90,6 +92,10 @@ The game interface, code comments and detailed guides are in Spanish; identifier
 | `assets/`, `entidades/` | Textures, weather, machine recipes and animal profiles |
 
 More reading: [how to play](docs/jugar.md), [architecture](docs/arquitectura.md), [design decisions](docs/decisiones.md), [creative mode](docs/creativo.md), [machines](docs/maquinas.md), [weather](docs/clima.md), [wildlife](docs/fauna.md), [characters](docs/personajes.md) and [importing models](docs/importar-modelos.md).
+
+## Origin
+
+This repository is the open-source edition of the original **Voxelcraft**, a private repository with more than 700 commits. It starts from a clean copy of that code, so the earlier history is not included here.
 
 ## Status and limitations
 
