@@ -1,0 +1,11 @@
+[package]
+name = "vx-jobs"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+vx-core = { path = "../vx-core" }
+vx-mesh = { path = "../vx-mesh" }
+vx-render = { path = "../vx-render" }

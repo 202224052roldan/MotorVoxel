@@ -1,0 +1,16 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Salidas de herramientas
+*.pdb
+*.ilk
+
+# Capturas de pantalla locales
+/capturas-pr*/
+
+# Ajustes del juego escritos desde el menú cuando no hay --save-dir
+ajustes.txt
+
+# Mundos del menú de inicio (partidas locales; se regeneran al crear)
+/mundos/

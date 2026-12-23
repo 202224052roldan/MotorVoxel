@@ -1,0 +1,26 @@
+# Perfil de máquina procesadora F11.8-9: convierte piedra en grava.
+# Los valores se cargan desde disco sin recompilar y reutilizan los visuales existentes.
+
+[machine]
+id = "trituradora"
+name = "Trituradora"
+model = "molino"
+
+[energy]
+consumption = 2
+
+[inventory]
+capacity = 4096
+
+[production]
+input = "piedra"
+input_amount = 1
+output = "grava"
+output_amount = 2
+duration_ticks = 100
+
+[animation]
+speed = 100
+
+[simulation]
+mode = "analytical"

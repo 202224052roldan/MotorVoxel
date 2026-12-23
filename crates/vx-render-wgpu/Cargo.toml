@@ -1,0 +1,13 @@
+[package]
+name = "vx-render-wgpu"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+vx-core = { path = "../vx-core" }
+vx-render = { path = "../vx-render" }
+wgpu.workspace = true
+pollster.workspace = true
+bytemuck = { version = "1.25", features = ["derive"] }

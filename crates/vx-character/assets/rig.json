@@ -1,0 +1,18 @@
+[
+  {"name":"root","parent":null,"pivot":[0,0,0]},
+  {"name":"hips","parent":0,"pivot":[0,22,0]},
+  {"name":"chest","parent":1,"pivot":[0,25,0]},
+  {"name":"head","parent":2,"pivot":[0,36,0]},
+  {"name":"arm_l","parent":2,"pivot":[0,34,-9]},
+  {"name":"fore_l","parent":4,"pivot":[0,27,-9]},
+  {"name":"hand_l","parent":5,"pivot":[0,21,-9]},
+  {"name":"arm_r","parent":2,"pivot":[0,34,9]},
+  {"name":"fore_r","parent":7,"pivot":[0,27,9]},
+  {"name":"hand_r","parent":8,"pivot":[0,21,9]},
+  {"name":"thigh_l","parent":1,"pivot":[0,22,-4]},
+  {"name":"shin_l","parent":10,"pivot":[0,12,-4]},
+  {"name":"foot_l","parent":11,"pivot":[0,3,-4]},
+  {"name":"thigh_r","parent":1,"pivot":[0,22,4]},
+  {"name":"shin_r","parent":13,"pivot":[0,12,4]},
+  {"name":"foot_r","parent":14,"pivot":[0,3,4]}
+]

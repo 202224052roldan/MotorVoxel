@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vx-core",
+    "crates/vx-character",
+    "crates/vx-mesh",
+    "crates/vx-jobs",
+    "crates/vx-render",
+    "crates/vx-render-wgpu",
+    "z_JUEGO/vx-game",
+    "tools/vx-import",
+]
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.87"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+wgpu = "30"
+pollster = "1"
+winit = "0.30"
+glam = "0.34"

@@ -1,0 +1,22 @@
+# Mundo Clásico en Medio, Alto y Ultra. Se lee al entrar en la partida.
+# Un día normal de juego dura 1500 segundos. Al acortarlo, se acotan las duraciones.
+[calendario]
+dias_por_ciclo = 5
+dias_soleados = 1
+dias_lluviosos = 1
+# Las jornadas restantes tienen tiempo variable. La tormenta está incluida en la lluvia.
+lluvia_segundos = 900
+tormenta_segundos = 120
+transicion_segundos = 90
+
+[frentes]
+# 0 grados avanza hacia +X, 90 hacia +Z. 400 cm/s equivalen a 4 bloques/s.
+rumbo_grados = 25
+velocidad_cm_s = 400
+ancho_bloques = 3200
+
+[nieve]
+# Tiempo a intensidad máxima y tiempo de deshielo en seco. 0 mm desactiva la capa.
+acumulacion_segundos = 120
+deshielo_segundos = 300
+espesor_mm = 160

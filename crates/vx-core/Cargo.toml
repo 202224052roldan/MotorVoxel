@@ -1,0 +1,10 @@
+[package]
+name = "vx-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+# Cero dependencias a propósito: este crate lo usará todo (incluido el mesher
+# multihilo) y en un portátil de 2 núcleos cada dependencia se paga en compilación.
+[dependencies]

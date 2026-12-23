@@ -1,0 +1,145 @@
+# F10.3. Unidades en bloques, segundos y ticks de 20 Hz. Se lee al activar un perfil.
+# Los nombres de entidad y comportamiento son independientes del modelo visible.
+# F10.7. Con keep_simulation_active = true, la especie mantiene activa la lógica
+# regional de fauna. Parámetros opcionales en [entity.nombre], antes de .population
+# simulation_radius = 64  # distancia horizontal en bloques, de 1 a 512
+# simulation_budget = 8   # parcelas por ancla, de 1 a 32
+[entity.rabbit]
+health = 10
+speed = 4.0
+jump_height = 0.75
+detection_radius = 12
+flee_radius = 8
+can_swim = false
+behavior = "herbivore"
+keep_simulation_active = false
+
+# Solo las especies con esta tabla aparecen de forma natural. Tiempos en segundos
+# de simulación activa. La región local mide 32 × 32 bloques.
+[entity.rabbit.population]
+surfaces = ["grass", "meadow", "cold", "jungle"]
+group_min = 2
+group_max = 4
+min_food = 8
+limit = 12
+maturity = 180
+lifespan = 7200
+breeding_interval = 240
+litter_max = 3
+starvation_damage = 1
+
+[entity.companion]
+health = 16
+speed = 2.5
+jump_height = 1.2
+detection_radius = 16
+flee_radius = 2
+can_swim = true
+behavior = "companion"
+keep_simulation_active = false
+
+[entity.manual]
+health = 10
+speed = 4
+jump_height = 0.75
+detection_radius = 12
+flee_radius = 8
+can_swim = false
+behavior = "none"
+keep_simulation_active = false
+
+# Las reglas globales (*) se comprueban primero. Entre iguales gana la primera aplicable.
+[behavior.herbivore]
+initial = "descansar"
+states = { descansar = "Idle", pasear = "Wander", curiosear = "Sniff", buscar = "MoveTo", comer = "Eat", huir = "Flee" }
+transitions = [
+    { from = "*", when = "danger", to = "huir" },
+    { from = "huir", when = "safe", to = "descansar" },
+    { from = "descansar", when = "hungry", value = 30, to = "buscar" },
+    { from = "pasear", when = "hungry", value = 30, to = "buscar" },
+    { from = "curiosear", when = "hungry", value = 30, to = "buscar" },
+    { from = "descansar", when = "elapsed", value = 100, to = "pasear" },
+    { from = "pasear", when = "elapsed", value = 48, to = "curiosear" },
+    { from = "curiosear", when = "elapsed", value = 22, to = "descansar" },
+    { from = "buscar", when = "food_here", to = "comer" },
+    { from = "comer", when = "fed", to = "descansar" },
+    { from = "comer", when = "food_gone", to = "buscar" },
+]
+
+[behavior.companion]
+initial = "esperar"
+states = { esperar = "Idle", seguir = "Follow" }
+transitions = [
+    { from = "esperar", when = "player_visible", to = "seguir" },
+    { from = "seguir", when = "player_lost", to = "esperar" },
+]
+
+# Los cazadores comparten la física y el presupuesto de navegación de los herbívoros.
+[entity.wolf]
+model = "wolf"
+hunt = "pursuit"
+habitat = "deciduous_forest"
+health = 24
+speed = 6.0
+jump_height = 1.25
+detection_radius = 22
+flee_radius = 0
+can_swim = true
+behavior = "pack"
+keep_simulation_active = false
+
+[entity.wolf.population]
+surfaces = ["grass", "meadow"]
+group_min = 1
+group_max = 2
+min_food = 2
+limit = 3
+maturity = 480
+lifespan = 14400
+breeding_interval = 720
+litter_max = 2
+starvation_damage = 1
+
+[entity.lynx]
+model = "lynx"
+hunt = "ambush"
+habitat = "taiga"
+health = 18
+speed = 7.25
+jump_height = 1.5
+detection_radius = 18
+flee_radius = 0
+can_swim = true
+behavior = "hunter"
+keep_simulation_active = false
+
+[entity.lynx.population]
+surfaces = ["grass", "cold"]
+group_min = 1
+group_max = 1
+min_food = 2
+limit = 2
+maturity = 420
+lifespan = 12000
+breeding_interval = 600
+litter_max = 1
+starvation_damage = 1
+
+# Los tiempos se expresan en ticks. Una presa interrumpe cualquier paseo.
+[behavior.pack]
+initial = "descansar"
+states = { descansar = "Idle", patrullar = "Patrol", olfatear = "Sniff" }
+transitions = [
+    { from = "descansar", when = "elapsed", value = 26, to = "patrullar" },
+    { from = "patrullar", when = "elapsed", value = 80, to = "olfatear" },
+    { from = "olfatear", when = "elapsed", value = 26, to = "descansar" },
+]
+
+[behavior.hunter]
+initial = "descansar"
+states = { descansar = "Idle", explorar = "Wander", observar = "Sniff" }
+transitions = [
+    { from = "descansar", when = "elapsed", value = 42, to = "explorar" },
+    { from = "explorar", when = "elapsed", value = 64, to = "observar" },
+    { from = "observar", when = "elapsed", value = 20, to = "descansar" },
+]

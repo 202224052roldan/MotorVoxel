@@ -1,0 +1,40 @@
+# Binario del juego Voxelcraft.
+[package]
+name = "vx-game"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "vx-game"
+path = "src/main.rs"
+
+[dependencies]
+vx-character = { path = "../../crates/vx-character" }
+vx-core = { path = "../../crates/vx-core" }
+vx-mesh = { path = "../../crates/vx-mesh" }
+vx-jobs = { path = "../../crates/vx-jobs" }
+vx-render = { path = "../../crates/vx-render" }
+vx-render-wgpu = { path = "../../crates/vx-render-wgpu" }
+wgpu.workspace = true
+pollster.workspace = true
+winit.workspace = true
+glam.workspace = true
+# Perfiles F10.3. Solo lectura, con la versión ya resuelta en Cargo.lock.
+toml_edit = { version = "0.25.17", default-features = false, features = ["parse"] }
+
+[features]
+# En Linux el backend de audio necesita ALSA en tiempo de compilación; se deja opt-in para
+# que el juego compile en cualquier máquina sin cabeceras nativas. En Windows y macOS el
+# backend entra por defecto (ver las dependencias por target).
+audio-linux = ["dep:rodio"]
+
+# Sonido del juego (JG-10). Solo el backend de salida: sin decodificadores, porque los
+# efectos se generan en memoria. En Windows/macOS se compila siempre; en Linux, con
+# `--features audio-linux` y las cabeceras de ALSA instaladas.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+rodio = { version = "0.22", default-features = false, features = ["playback"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rodio = { version = "0.22", default-features = false, features = ["playback"], optional = true }
