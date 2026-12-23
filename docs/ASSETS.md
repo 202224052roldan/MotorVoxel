@@ -61,3 +61,7 @@ También admite `check pack DIRECTORIO`. `compare` comprueba el atlas cargado y 
 - Se desarrolló con ayuda de Gemini 4 Neon a partir de referencias generadas para su diseño.
 - Se ofrece bajo [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) junto con [crates/vx-character/assets/rig.json](../crates/vx-character/assets/rig.json) y [crates/vx-character/assets/clips.json](../crates/vx-character/assets/clips.json).
 - Las láminas de referencia no se distribuyen en el repositorio.
+
+## Capturas de pantalla
+
+- Las imágenes de `docs/imagenes/` son capturas del propio juego, recortadas y sin otros retoques. Se ofrecen bajo [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en).
